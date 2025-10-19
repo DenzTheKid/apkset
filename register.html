@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register Member Dcvite88</title>
+<style>
+body {
+  background-color: #0d0d0d;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.container {
+  background: #111;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #ffcc00;
+  width: 300px;
+  text-align: center;
+}
+input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 5px;
+}
+button {
+  background: linear-gradient(90deg, #ffcc00, #ff9900);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Register Member</h2>
+  <input type="text" id="regUser" placeholder="Username">
+  <input type="password" id="regPass" placeholder="Password">
+  <button onclick="register()">Daftar</button>
+  <p id="msg"></p>
+</div>
+
+<script>
+function register() {
+  const user = document.getElementById("regUser").value;
+  const pass = document.getElementById("regPass").value;
+
+  if (user && pass) {
+    localStorage.setItem("username", user);
+    localStorage.setItem("password", pass);
+    document.getElementById("msg").innerText = "✅ Registrasi berhasil! Silakan login.";
+  } else {
+    document.getElementById("msg").innerText = "❌ Isi semua kolom!";
+  }
+}
+</script>
+</body>
+</html>
